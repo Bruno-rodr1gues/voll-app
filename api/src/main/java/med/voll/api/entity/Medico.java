@@ -2,6 +2,7 @@ package med.voll.api.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import med.voll.api.enums.Especialidade;
 
 @Entity
 @Table(name = "medicos")
@@ -20,7 +21,8 @@ public class Medico {
 
     private String crm;
 
-    private String especialidade;
+    @Enumerated(EnumType.STRING)
+    private Especialidade especialidade;
 
     @OneToOne
     @JoinColumn(name = "endereco_id")
