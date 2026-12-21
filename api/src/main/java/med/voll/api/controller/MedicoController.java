@@ -1,5 +1,6 @@
 package med.voll.api.controller;
 
+import jakarta.validation.Valid;
 import med.voll.api.dto.MedicoDTO;
 import med.voll.api.entity.Medico;
 import med.voll.api.service.MedicoService;
@@ -24,13 +25,13 @@ public class MedicoController {
     }
 
     @PostMapping("/cadastrar")
-    public ResponseEntity<Medico> cadastrar(@RequestBody MedicoDTO medicoDTO) {
+    public ResponseEntity<Medico> cadastrar(@RequestBody @Valid MedicoDTO medicoDTO) {
         Medico medico = medicoService.cadastrarMedico(medicoDTO);
         return new ResponseEntity<>(medico, HttpStatus.CREATED);
     }
 
     @PutMapping("/editar/{id}")
-    public ResponseEntity<Medico> editar(@RequestBody MedicoDTO medicoDTO) {
+    public ResponseEntity<Medico> editar(@RequestBody @Valid MedicoDTO medicoDTO) {
         Medico medico = medicoService.editarMedico(medicoDTO);
         return new ResponseEntity<>(medico, HttpStatus.CREATED);
     }
