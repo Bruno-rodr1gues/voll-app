@@ -1,6 +1,7 @@
 package med.voll.api.dto;
 
 import lombok.Data;
+import med.voll.api.enums.Especialidade;
 
 @Data
 public class MedicoDTO {
@@ -9,7 +10,7 @@ public class MedicoDTO {
     private String email;
     private String telefone;
     private String crm;
-    private String especialidade;
+    private Especialidade especialidade;
     private EnderecoDTO endereco;
     private Boolean ativo;
 }
