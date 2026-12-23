@@ -1,10 +1,12 @@
 package med.voll.api.controller;
 
 import jakarta.validation.Valid;
+import med.voll.api.dto.ListaMedicoDTO;
 import med.voll.api.dto.MedicoDTO;
 import med.voll.api.entity.Medico;
 import med.voll.api.service.MedicoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -37,8 +39,8 @@ public class MedicoController {
     }
 
     @GetMapping("/listar")
-    public ResponseEntity<Iterable<Medico>> listarTodos() {
-        Iterable<Medico> medicos = medicoService.listarTodosMedicos();
+    public ResponseEntity<Page<ListaMedicoDTO>> listarTodos(@RequestParam (defaultValue = "0") int pageNumber, @RequestParam (defaultValue = "10") int pageSize) {
+        Page<ListaMedicoDTO> medicos = medicoService.listarTodosMedicos(pageNumber, pageSize);
         return ResponseEntity.ok(medicos);
     }
 

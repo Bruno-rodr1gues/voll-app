@@ -1,13 +1,17 @@
 package med.voll.api.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import med.voll.api.dto.ListaMedicoDTO;
 import med.voll.api.dto.MedicoDTO;
 import med.voll.api.entity.Endereco;
 import med.voll.api.entity.Medico;
 import med.voll.api.repository.MedicoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -17,6 +21,7 @@ public class MedicoService {
 
     @Autowired
     private MedicoRepository medicoRepository;
+
 
     @Autowired
     private EnderecoService enderecoService;
@@ -52,10 +57,18 @@ public class MedicoService {
         }
     }
 
-    public Iterable<Medico> listarTodosMedicos() {
-        List<Medico> all = medicoRepository.findAll();
-        all.sort(Comparator.comparing(Medico::getNome, String.CASE_INSENSITIVE_ORDER));
-        return all;
+    public Page<ListaMedicoDTO> listarTodosMedicos(int pageNumber, int pageSize) {
+        Page<Medico> all = medicoRepository.findAll(PageRequest.of(pageNumber, pageSize));
+
+        return all.map(medico -> {
+            ListaMedicoDTO listaMedicoDTO = new ListaMedicoDTO();
+            listaMedicoDTO.setId(medico.getId());
+            listaMedicoDTO.setNome(medico.getNome());
+            listaMedicoDTO.setEmail(medico.getEmail());
+            listaMedicoDTO.setCrm(medico.getCrm());
+            listaMedicoDTO.setEspecialidade(medico.getEspecialidade());
+            return listaMedicoDTO;
+        });
     }
 
     public void excluirMedico(Long id) {
