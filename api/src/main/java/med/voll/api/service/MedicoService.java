@@ -5,16 +5,14 @@ import med.voll.api.dto.ListaMedicoDTO;
 import med.voll.api.dto.MedicoDTO;
 import med.voll.api.entity.Endereco;
 import med.voll.api.entity.Medico;
+import med.voll.api.exception.DiffException;
 import med.voll.api.repository.MedicoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class MedicoService {
@@ -44,17 +42,17 @@ public class MedicoService {
         final var objectMapper = new ObjectMapper();
         Medico medico1 = buscarMedicoPorId(medicoDTO.getId()).orElseThrow(() -> new RuntimeException("Médico não encontrado"));
 
-        if (medico1 != null) {
-            medico1.setNome(medicoDTO.getNome());
-            medico1.setAtivo(medicoDTO.getAtivo());
-            Medico medico = objectMapper.convertValue(medicoDTO, Medico.class);
-            Endereco endereco = enderecoService.editarEndereco(medicoDTO.getEndereco());
-            medico.setEndereco(endereco);
+        if (!Objects.equals(medicoDTO.getEmail(), medico1.getEmail())) throw new DiffException("Não é possível alterar o email do médico");
+        if (!Objects.equals(medicoDTO.getCrm(), medico1.getCrm())) throw new DiffException("Não é possível alterar o CRM do médico");
+        if (!Objects.equals(medicoDTO.getEspecialidade(), medico1.getEspecialidade())) throw new DiffException("Não é possível alterar a especialidade do médico");
 
-            return medicoRepository.saveAndFlush(medico);
-        } else {
-            return null;
-        }
+        medico1.setNome(medicoDTO.getNome());
+        medico1.setAtivo(medicoDTO.getAtivo());
+        Medico medico = objectMapper.convertValue(medicoDTO, Medico.class);
+        Endereco endereco = enderecoService.editarEndereco(medicoDTO.getEndereco());
+        medico.setEndereco(endereco);
+
+        return medicoRepository.saveAndFlush(medico);
     }
 
     public Page<ListaMedicoDTO> listarTodosMedicos(int pageNumber, int pageSize) {
