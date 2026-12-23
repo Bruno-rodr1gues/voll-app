@@ -47,6 +47,7 @@ public class MedicoService {
         if (!Objects.equals(medicoDTO.getEspecialidade(), medico1.getEspecialidade())) throw new DiffException("Não é possível alterar a especialidade do médico");
 
         medico1.setNome(medicoDTO.getNome());
+        medico1.setTelefone(medicoDTO.getTelefone());
         medico1.setAtivo(medicoDTO.getAtivo());
         Medico medico = objectMapper.convertValue(medicoDTO, Medico.class);
         Endereco endereco = enderecoService.editarEndereco(medicoDTO.getEndereco());
