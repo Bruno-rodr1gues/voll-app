@@ -70,7 +70,13 @@ public class MedicoService {
         });
     }
 
-    public void excluirMedico(Long id) {
-        medicoRepository.deleteById(id);
+    public void inativarMedico(Long id) {
+        Optional<Medico> medico = buscarMedicoPorId(id);
+        if (medico.isPresent()) {
+            medico.get().setAtivo(false);
+            medicoRepository.save(medico.get());
+        } else {
+            throw new RuntimeException("Médico não encontrado");
+        }
     }
 }

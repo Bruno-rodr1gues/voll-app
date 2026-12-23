@@ -39,19 +39,14 @@ public class MedicoController {
     }
 
     @GetMapping("/listar")
-    public ResponseEntity<Page<ListaMedicoDTO>> listarTodos(@RequestParam (defaultValue = "0") int pageNumber, @RequestParam (defaultValue = "10") int pageSize) {
+    public ResponseEntity<Page<ListaMedicoDTO>> listarTodos(@RequestParam(defaultValue = "0") int pageNumber, @RequestParam(defaultValue = "10") int pageSize) {
         Page<ListaMedicoDTO> medicos = medicoService.listarTodosMedicos(pageNumber, pageSize);
         return ResponseEntity.ok(medicos);
     }
 
-    @DeleteMapping("/excluir/{id}")
-    public ResponseEntity<Void> excluir(@PathVariable Long id) {
-        Optional<Medico> medico = medicoService.buscarMedicoPorId(id);
-        if (medico.isPresent()) {
-            medicoService.excluirMedico(id);
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    @DeleteMapping("/inativar/{id}")
+    public ResponseEntity<Void> inativar(@PathVariable Long id) {
+        medicoService.inativarMedico(id);
+        return ResponseEntity.noContent().build();
     }
 }
